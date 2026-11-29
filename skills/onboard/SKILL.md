@@ -3,7 +3,7 @@ name: onboard
 description: "Tell Madison what your product is and who it is for: signs you in to Madison, reads your code and what your agent already knows, asks you only what it cannot work out, shows the notes it will save and saves them as your workspace's Context once you agree. Use when the user runs onboarding for a new Madison workspace, or asks to set up or refresh what Madison knows about their product."
 ---
 
-This is Madison skills 0.9.0.
+This is Madison skills 0.10.0.
 
 # Onboard a workspace
 
@@ -66,6 +66,9 @@ Every note is one short line: one fact or one rule.
    a file, a document, a technical detail, or anything the repository already says.
    - **One question per message,** with your best guess as a suggested answer, and wait
      for the reply before the next.
+   - **Keep it easy to answer.** Each question asks about one thing, in one short sentence
+     anyone could answer; your guess is one short sentence after it. Ask it plainly:
+     never a list of examples or categories, and no hedging about why you are asking.
    - At most five questions. If the user does not know, leave that note out.
 6. **Launch stage.** Look at `launchStageConfirmed` in the `get_setup` answer from step 1.
    **If it is true, do not ask:** someone has already chosen the stage. If it is false, ask
@@ -81,11 +84,12 @@ Every note is one short line: one fact or one rule.
    them again before retrying. Then save the launch stage with `update_setup`
    (`launchStage`: `LIVE` or `PRE_LIVE`), if you asked it. If `update_setup` refuses it,
    the notes are still saved: tell the user only the workspace owner can set whether the
-   product is live, and carry on.
+   product is live, and carry on. Last, call `finish_onboarding` once: it tells Madison
+   onboarding is finished. If it answers `onboarded: false`, no notes were saved: go back
+   to the `update_context` call.
 9. **Finish.** Say it is saved, that Madison will now load these notes in every chat in
-   the workspace, and that to correct one later they just tell Madison in chat. If they
-   started from Madison's onboarding page, tell them to go back to it in their browser:
-   it moves on by itself. Then end with one line naming the next step, `create-problem`,
-   to write up the first problem they want to solve: Claude Code `/madison:create-problem`;
+   the workspace, and that to correct one later they just tell Madison in chat. Madison
+   stops asking them to finish setting up. Then end with one line naming the next step,
+   `create-problem`, to write up the first problem they want to solve: Claude Code `/madison:create-problem`;
    Cowork or Cursor `/create-problem`; Codex `$create-problem`; any other agent, name the
    skill in words.
