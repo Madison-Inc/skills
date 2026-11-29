@@ -3,7 +3,7 @@ name: create-design
 description: Make the design for a Madison Initiative in your team's design tool, from what the ticket says, and set the Initiative's design link so every Task under it is handed the design. Revises the existing design in place when there is one. Use when an Initiative changes what users see and has no design yet, when the user asks for a design, mock-up or wireframe for an Initiative, or when a hand-off names it.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Create a design
 
@@ -45,6 +45,9 @@ link. It writes no code.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The Initiative, with `get_initiative` and `includeSuperseded: true`, its Problems
      (embedded), and `list_comments` on it. Given a Task, use `get_task` instead: its own
      design differs from its Initiative's, so its link goes on the Task. A Done or Closed

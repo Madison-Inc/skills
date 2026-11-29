@@ -3,7 +3,7 @@ name: ship
 description: Close out a verified Madison Task or Bug - check whether the team's definition of Done is met, work every open question left on the ticket, mark it Done only once none is left, close the chain (parent statuses, each parent's own open questions, whether the Problem is solved), and offer any change what shipped makes to the workspace's Context. Safe to run more than once. Use when the user says to ship, close or finish a ticket.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Ship a ticket
 
@@ -44,6 +44,9 @@ AGENTS.md or whatever your agent reads) give the agent, and checks Done against 
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The ticket, with `get_task` or `get_bug` and `includeSuperseded: true`, and
      `list_comments` on it. The test results are in its comments.
 2. **Do only what the team's agent files give the agent.** If they assign a release step

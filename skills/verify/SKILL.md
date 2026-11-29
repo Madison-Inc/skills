@@ -3,7 +3,7 @@ name: verify
 description: Check a built Madison Task or Bug - write a tagged test plan onto the ticket, say where the change can be seen, hand the tests to whoever the team's agent files name, and record the results. Use when the user says to verify, test or check a ticket after it is built.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Verify a ticket
 
@@ -25,6 +25,9 @@ AGENTS.md or whatever your agent reads), not from Madison.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The ticket, with `get_task` or `get_bug`, and `list_comments` on it. A Task's
      response embeds its Initiative.
 2. **Say where the change can be seen**, from the team's agent files, as a comment on the

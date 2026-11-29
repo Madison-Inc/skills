@@ -3,7 +3,7 @@ name: retro
 description: Look back on a Done Madison Initiative - how its work went, which earlier retro fixes are still open or did not hold - and propose at most two changes, preferring a check, hook or tool rule over another instruction, then raise each approved change as a ticket. Use when an Initiative is Done and the team's setup says a retro is due, or when the user asks for a retro or what to learn from an Initiative.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Retro
 
@@ -42,6 +42,9 @@ has no subagents, do step 2's reading yourself, from the Initiative id alone.
      line near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The Initiative id the user or `ship` gave. Given only words, use `search_records`,
      show the best match and confirm it. No id and no words: ask for one.
 2. **Read it in a subagent.** Give a fresh subagent the Initiative id and these

@@ -4,7 +4,7 @@ description: Before moving Madison work to a new session, write what this sessio
 disable-model-invocation: true
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Hand over to a new session
 
@@ -37,6 +37,9 @@ the next session at the ticket.
      line near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - **Every ticket this session worked on.** Use the ones the user names. Otherwise list
      the ticket ids this session read or wrote and confirm them with the user in one line.
      None at all: ask for one.

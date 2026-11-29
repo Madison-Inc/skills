@@ -3,7 +3,7 @@ name: create-plan
 description: Start or grow a Madison Plan - an outcome to reach, the Problems and Bugs that serve it, what is not known yet and what is ruled out - save it straight away, reply with its link, then map the path one question at a time, raising each unknown as a Problem once it can be stated. Use when the user has an outcome or goal in mind and asks to plan towards it, map the path to it, or start or add to a Plan. Breaking an Initiative into Tasks is create-task, not this.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Create a Plan
 
@@ -41,6 +41,9 @@ on the linked tickets, never on the Plan.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
 2. **The outcome.** If the user has not said what is true once the Plan is reached, ask
    that one question first, with a recommended wording.
 3. **Look for a Plan.** `list_plans`, and compare each title and outcome with this one.

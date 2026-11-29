@@ -3,7 +3,7 @@ name: create-bug
 description: Write up a Madison Bug - something that is broken, with how to reproduce it - save it straight away and reply with its link. Use when the user reports a defect, a regression or something not working as it should, or asks to raise, file or log a bug.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Create a Bug
 
@@ -31,6 +31,9 @@ A Bug is a defect, and it is its own implementation ticket: the fix is worked on
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
 2. **Search.** `search_records` with what is broken, in the user's words. A strong match
    is probably this Bug already: show it and offer to comment on it instead. If the match
    is Done or Closed, the defect has come back: that is a new Bug, so carry on and mention

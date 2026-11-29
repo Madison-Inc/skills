@@ -3,7 +3,7 @@ name: create-task
 description: Write up a Madison Task - one unit of work that implements an Initiative - linked to that Initiative with a user story, save it straight away and reply with its link. Under an Initiative building an MVP first, it writes only the MVP Task until that passes. Use when the user wants to plan, break down or write up work for an Initiative. An outcome to plan towards, with no Initiative yet, is create-plan.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Create a Task
 
@@ -38,6 +38,9 @@ a Bug, not a Task: use `create-bug`.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The Initiative, with `get_initiative` and `includeSuperseded: true`, and
      `list_comments` on it. If the user gave none, find it with `search_records` and
      confirm it. A Done or Closed Initiative takes no new Task: say so.

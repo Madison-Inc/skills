@@ -3,7 +3,7 @@ name: create-problem
 description: Write up a Madison Problem - the pain a user or the business has, in their words - save it straight away, reply with its link, then work its open questions one at a time. Use when the user describes something going wrong, a pain point or a need, or asks to raise, capture or write up a problem.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Create a Problem
 
@@ -33,6 +33,9 @@ A Problem is the pain, never the fix. Solving it is an Initiative's job, later.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
 2. **Search.** `search_records` with the pain in the user's words. A strong match is
    probably this Problem already: show it and offer to update or comment on it instead.
    Read `create-ticket.md` in this skill's folder for the score bands.

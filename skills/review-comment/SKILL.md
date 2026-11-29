@@ -3,7 +3,7 @@ name: review-comment
 description: Explain another agent's comment on a Madison ticket (an exploration, a review, a proposal) in plain words with a recommendation for each open decision, then post the reply and record the decisions once the user approves. Use when the user asks what a comment means, or to review or answer one.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Review a comment
 
@@ -25,6 +25,9 @@ subagents, do step 2's review yourself, from the ids alone.
      line near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - `list_comments` on the ticket the user names. The target is the latest agent comment
      unless the user names another. Note its id.
 2. **Review it in a subagent.** Give a fresh subagent the ticket id, the comment id and

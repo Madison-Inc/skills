@@ -3,7 +3,7 @@ name: review-tasks
 description: Get a second opinion on Madison Tasks before they are built - check each Task against its Initiative's decisions, whether its acceptance criteria can be tested, and the Task rules, with a recommendation per issue, then write the fixes and post the review once the user approves. Use after writing Tasks, or when the user asks to review, check or sanity-check a Task or an Initiative's Tasks.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Review Tasks
 
@@ -33,6 +33,9 @@ subagents, do step 2's review yourself, from the ids alone.
      line near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The ticket id the user gave: an Initiative (review every open Task under it) or a
      Task (review that Task alone). Fetch nothing else here: the subagent finds the
      Tasks, so this session never holds them in full. No id: ask for one.

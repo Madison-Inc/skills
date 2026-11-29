@@ -3,7 +3,7 @@ name: setup-madison
 description: Record how your team works with Madison (when a ticket is Done, which agent does what, where designs live, when a retro runs, and your ticket rules), so every Madison skill follows it. Use when the user asks to set up Madison, to see or change how their team works with it, or to answer several setup questions at once. Never needed first. Each skill asks a blank answer when it needs it.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Set up Madison
 
@@ -30,6 +30,9 @@ the build, verify and ship skills follow.
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
 2. **Work out what you can.** If you are in the team's code repository, read its agent
    files before asking anything: they often say when work counts as done or which agent
    does what. Each inference becomes a *proposed* answer, never a saved one.

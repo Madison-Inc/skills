@@ -3,7 +3,7 @@ name: explore
 description: Explore the codebase against a Madison ticket before building - read the ticket, its comments and its parents, check the code, and post the findings and the decisions still open as a comment on the ticket. Use when the user asks to explore a ticket, or before implementing a Task or Bug. Does not write code.
 ---
 
-This is Madison skills 0.10.0.
+This is Madison skills 0.11.0.
 
 # Explore a ticket
 
@@ -24,6 +24,9 @@ Understand the work before anyone builds it. This skill never implements anythin
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
      in full, word for word (every command, link and click, never a summary), then carry on.
+   - If the answer's `onboarded` is false, ask the user to finish setting up first, as
+     `finish-setup.md` says, and wait for the answer before anything else. Ask at most
+     once per session.
    - The ticket, with the matching `get_task`, `get_bug`, `get_initiative` or
      `get_problem` and `includeSuperseded: true`. A Task's response embeds its Initiative
      and Problems. A Task also returns `resolvedDesignLink`.
