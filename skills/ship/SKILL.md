@@ -3,7 +3,7 @@ name: ship
 description: Close out a verified Madison Task or Bug - check whether the team's definition of Done is met, work every open question left on the ticket, mark it Done only once none is left, close the chain (parent statuses, each parent's own open questions, whether the Problem is solved), and offer any change what shipped makes to the workspace's Context. Safe to run more than once. Use when the user says to ship, close or finish a ticket.
 ---
 
-This is Madison skills 0.12.0.
+This is Madison skills 0.12.1.
 
 # Ship a ticket
 
