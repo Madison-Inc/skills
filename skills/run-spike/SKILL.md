@@ -3,7 +3,7 @@ name: run-spike
 description: Answer a Madison ticket's open questions that need evidence rather than a choice - research or throwaway code - as a Task labelled spike, then write each answer back onto the ticket as a finding or decision once the user approves. Use when start-ticket or create-initiative names it, or when the user asks to spike, prototype, research or find out something before deciding.
 ---
 
-This is Madison skills 0.11.0.
+This is Madison skills 0.12.0.
 
 # Run a spike
 
@@ -44,6 +44,12 @@ from the spike Task's id alone.
      answer's `skillsUpdate` is set, show it, then your agent's update route from
      `version-check.md` in full, word for word (every command, link and click, never a
      summary), then carry on.
+   - **Launch stage PRE_LIVE:** the team's own people are the only users. Leave out work,
+     decisions, acceptance criteria and test steps that only matter once others use the
+     product: backward compatibility with old clients, feature flags or staged rollouts,
+     user comms, warnings, and safeguards against harm to other users. Do migration and
+     back-compat work only to keep the team's own production data working. If a step
+     matters only at launch, raise it as a launch item instead.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.

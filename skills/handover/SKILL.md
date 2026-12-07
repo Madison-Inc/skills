@@ -4,7 +4,7 @@ description: Before moving Madison work to a new session, write what this sessio
 disable-model-invocation: true
 ---
 
-This is Madison skills 0.11.0.
+This is Madison skills 0.12.0.
 
 # Hand over to a new session
 

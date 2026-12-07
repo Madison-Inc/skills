@@ -3,7 +3,7 @@ name: create-bug
 description: Write up a Madison Bug - something that is broken, with how to reproduce it - save it straight away and reply with its link. Use when the user reports a defect, a regression or something not working as it should, or asks to raise, file or log a bug.
 ---
 
-This is Madison skills 0.11.0.
+This is Madison skills 0.12.0.
 
 # Create a Bug
 
@@ -27,6 +27,12 @@ A Bug is a defect, and it is its own implementation ticket: the fix is worked on
 ## Steps
 
 1. **Load the setup.** `get_setup` for the team's rules and launch stage.
+   - **Launch stage PRE_LIVE:** the team's own people are the only users. Leave out work,
+     decisions, acceptance criteria and test steps that only matter once others use the
+     product: backward compatibility with old clients, feature flags or staged rollouts,
+     user comms, warnings, and safeguards against harm to other users. Do migration and
+     back-compat work only to keep the team's own production data working. If a step
+     matters only at launch, raise it as a launch item instead.
    - Pass `skillsVersion` to `get_setup`: the version in the "This is Madison skills" line
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`

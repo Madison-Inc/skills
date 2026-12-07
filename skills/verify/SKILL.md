@@ -3,7 +3,7 @@ name: verify
 description: Check a built Madison Task or Bug - write a tagged test plan onto the ticket, say where the change can be seen, hand the tests to whoever the team's agent files name, and record the results. Use when the user says to verify, test or check a ticket after it is built.
 ---
 
-This is Madison skills 0.11.0.
+This is Madison skills 0.12.0.
 
 # Verify a ticket
 
@@ -21,6 +21,12 @@ AGENTS.md or whatever your agent reads), not from Madison.
 
 1. **Load the brief.**
    - `get_setup`: the team's answers, team rules and launch stage.
+   - **Launch stage PRE_LIVE:** the team's own people are the only users. Leave out work,
+     decisions, acceptance criteria and test steps that only matter once others use the
+     product: backward compatibility with old clients, feature flags or staged rollouts,
+     user comms, warnings, and safeguards against harm to other users. Do migration and
+     back-compat work only to keep the team's own production data working. If a step
+     matters only at launch, raise it as a launch item instead.
    - Pass `skillsVersion` to `get_setup`: the version in the "This is Madison skills" line
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`

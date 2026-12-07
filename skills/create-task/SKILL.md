@@ -3,7 +3,7 @@ name: create-task
 description: Write up a Madison Task - one unit of work that implements an Initiative - linked to that Initiative with a user story, save it straight away and reply with its link. Under an Initiative building an MVP first, it writes only the MVP Task until that passes. Use when the user wants to plan, break down or write up work for an Initiative. An outcome to plan towards, with no Initiative yet, is create-plan.
 ---
 
-This is Madison skills 0.11.0.
+This is Madison skills 0.12.0.
 
 # Create a Task
 
@@ -34,6 +34,12 @@ a Bug, not a Task: use `create-bug`.
 
 1. **Load the brief.**
    - `get_setup` for the team's rules and launch stage.
+   - **Launch stage PRE_LIVE:** the team's own people are the only users. Leave out work,
+     decisions, acceptance criteria and test steps that only matter once others use the
+     product: backward compatibility with old clients, feature flags or staged rollouts,
+     user comms, warnings, and safeguards against harm to other users. Do migration and
+     back-compat work only to keep the team's own production data working. If a step
+     matters only at launch, raise it as a launch item instead.
    - Pass `skillsVersion` to `get_setup`: the version in the "This is Madison skills" line
      near the top of this file (an unbuilt copy has none: pass nothing). If the answer's
      `skillsUpdate` is set, show it, then your agent's update route from `version-check.md`
