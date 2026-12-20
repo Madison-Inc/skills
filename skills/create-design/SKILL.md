@@ -3,7 +3,7 @@ name: create-design
 description: Make the design for a Madison Initiative in your team's design tool, from what the ticket says, and set the Initiative's design link so every Task under it is handed the design. Revises the existing design in place when there is one. Use when an Initiative changes what users see and has no design yet, when the user asks for a design, mock-up or wireframe for an Initiative, or when a hand-off names it.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Create a design
 
@@ -48,6 +48,15 @@ link. It writes no code.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
    - The Initiative, with `get_initiative` and `includeSuperseded: true`, its Problems
      (embedded), and `list_comments` on it. Given a Task, use `get_task` instead: its own
      design differs from its Initiative's, so its link goes on the Task. A Done or Closed

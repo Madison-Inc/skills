@@ -3,7 +3,7 @@ name: retro
 description: Look back on a Done Madison Initiative - how its work went, which earlier retro fixes are still open or did not hold - and propose at most two changes, preferring a check, hook or tool rule over another instruction, then raise each approved change as a ticket. Use when an Initiative is Done and the team's setup says a retro is due, or when the user asks for a retro or what to learn from an Initiative.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Retro
 
@@ -51,6 +51,15 @@ has no subagents, do step 2's reading yourself, from the Initiative id alone.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
    - The Initiative id the user or `ship` gave. Given only words, use `search_records`,
      show the best match and confirm it. No id and no words: ask for one.
 2. **Read it in a subagent.** Give a fresh subagent the Initiative id and these

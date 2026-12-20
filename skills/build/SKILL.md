@@ -3,7 +3,7 @@ name: build
 description: Build a decided Madison Task or Bug - read the ticket, its comments and parents, set it In Progress, then implement it the way the team's own agent files say. Use when the user says to build, implement or execute a ticket whose open questions are answered.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Build a ticket
 
@@ -29,6 +29,15 @@ own agent files (CLAUDE.md, AGENTS.md or whatever your agent reads).
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
    - The ticket, with `get_task` or `get_bug` and `includeSuperseded: true`. A Bug is its
      own implementation ticket: never cut a Task to do a Bug's work. A Task's response
      embeds its Initiative and Problems, and `resolvedDesignLink`.

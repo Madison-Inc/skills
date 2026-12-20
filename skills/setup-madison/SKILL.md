@@ -3,7 +3,7 @@ name: setup-madison
 description: Record how your team works with Madison (when a ticket is Done, which agent does what, where designs live, when a retro runs, and your ticket rules), so every Madison skill follows it. Use when the user asks to set up Madison, to see or change how their team works with it, or to answer several setup questions at once. Never needed first. Each skill asks a blank answer when it needs it.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Set up Madison
 
@@ -33,6 +33,15 @@ the build, verify and ship skills follow.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
 2. **Work out what you can.** If you are in the team's code repository, read its agent
    files before asking anything: they often say when work counts as done or which agent
    does what. Each inference becomes a *proposed* answer, never a saved one.

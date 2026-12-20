@@ -3,7 +3,7 @@ name: onboard
 description: "Tell Madison what your product is and who it is for: signs you in to Madison, reads your code and what your agent already knows, asks you only what it cannot work out, shows the notes it will save and saves them as your workspace's Context once you agree. Use when the user runs onboarding for a new Madison workspace, or asks to set up or refresh what Madison knows about their product."
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Onboard a workspace
 
@@ -48,15 +48,26 @@ Every note is one short line: one fact or one rule.
      and go on only once it works.
    - If the call asks which workspace to use, call `list_workspaces`, ask the user which
      one they are setting up, and call `use_workspace` with their answer.
-2. **Read what Madison already has.** Call `get_context`. Notes already there are kept
-   unless they are wrong or break the rules above: you correct one by its id (`replace`)
-   or `remove` it, never add a second note that says the same thing.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
+2. **Read what Madison already has:** the notes `get_context` returned. Notes already
+   there are kept unless they are wrong or break the rules above: you correct one by its
+   id (`replace`) or `remove` it, never add a second note that says the same thing.
 3. **Work out what you can.** Before asking anything, read:
    - the repository: its README and docs, the agent files (CLAUDE.md, AGENTS.md and the
      like), the product's own words (landing page, marketing copy, terms, privacy policy,
      onboarding screens), and settings or flags that switch something off on purpose;
    - what you already know about this product from your own memory and from earlier
      sessions with this user, where your agent keeps them.
+   - the builder's docs from step 1 whose lines say what the product is or who it is for,
+     opened with `read_doc`.
 
    Take from these only what the rules above allow.
 4. **Draft the notes.** Usually three to ten. Keep them under the character cap

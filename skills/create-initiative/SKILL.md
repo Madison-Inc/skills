@@ -3,7 +3,7 @@ name: create-initiative
 description: Write up a Madison Initiative - the direction chosen to solve a Problem - linked to that Problem, save it straight away, reply with its link, then work its open questions one at a time, including whether an MVP comes first. Use when the user wants to solve a Problem, commit to an approach, or asks to raise or write up an initiative.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Create an Initiative
 
@@ -43,6 +43,15 @@ a Task's job, later.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
    - The Problem, with `get_problem`, and `list_comments` on it. If the user gave no
      Problem, find it with `search_records` and confirm it. A Done or Closed Problem
      takes no new Initiative: say so.

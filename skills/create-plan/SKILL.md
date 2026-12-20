@@ -3,7 +3,7 @@ name: create-plan
 description: Start or grow a Madison Plan - an outcome to reach, the Problems and Bugs that serve it, what is not known yet and what is ruled out - save it straight away, reply with its link, then map the path one question at a time, raising each unknown as a Problem once it can be stated. Use when the user has an outcome or goal in mind and asks to plan towards it, map the path to it, or start or add to a Plan. Breaking an Initiative into Tasks is create-task, not this.
 ---
 
-This is Madison skills 0.12.1.
+This is Madison skills 0.13.0.
 
 # Create a Plan
 
@@ -50,6 +50,15 @@ on the linked tickets, never on the Plan.
    - If the answer's `onboarded` is false, ask the user to finish setting up first, as
      `finish-setup.md` says, and wait for the answer before anything else. Ask at most
      once per session.
+   - `get_context`, next to `get_setup`: the workspace's notes, and `docs`, a one-line
+     note Madison wrote on each of the builder's docs that shape the product (strategy,
+     positioning, pricing, research). Before the work, check the ask against every line.
+     Where a line says its doc settles something the ask touches (a rule, a non-goal, a
+     price, who the product is for), open that doc with `read_doc` and its `id`, and read
+     it before relying on it: a line is only a pointer. If the doc rules out what was
+     asked, say so first, naming and linking the doc, and ask how to go on before doing
+     the work. No line matches: open nothing. A doc you read shows its line is out of
+     date: `refresh_doc_line` with its `id`, and Madison rewrites the line.
 2. **The outcome.** If the user has not said what is true once the Plan is reached, ask
    that one question first, with a recommended wording.
 3. **Look for a Plan.** `list_plans`, and compare each title and outcome with this one.
